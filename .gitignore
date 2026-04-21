@@ -1,0 +1,13 @@
+polarsh/polarsh.egg-info/*
+
+**/__pycache__
+
+**/.vscode
+**/.vs
+
+
+tutorial/reproduce_SIGA25/output/Stokes_interp_rot_fibonacci-*.npy
+tutorial/reproduce_SIGA25/output/Cube2Equirect_sponza64-er1024_*.exr
+tutorial/reproduce_SIGA25/output/downupsample_Stokes-cathedral1024-x4-*.exr
+tutorial/reproduce_SIGA25/output/sponza_1024_linear_polarizer_vertical-to-er1024.exr
+tutorial/reproduce_SIGA25/output/Stokes_rot_inv_err-1000x4-Rot10.npy
