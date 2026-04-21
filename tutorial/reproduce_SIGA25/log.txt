@@ -1,0 +1,77 @@
+# ==============================
+# 2026-01-26 18:53:12 from metameta
+# ==============================
+# ==============================
+# 2026-01-26 18:53:12 from metameta
+# ==============================
+# [ReproduceSY25] mode='simple'
+# Data directory: reproduce_SIGA25\output_simple
+# Figure directory: reproduce_SIGA25\figure_simple
+# Log: reproduce_SIGA25\log.txt
+
+# Removing cached data...
+# No cached data file to remove exists!
+
+* [Done] Save a figure reproduce_SIGA25\figure_simple\Figure 5.png
+
+* Compute Stokes_interp_rot_fibonacci
+* [Done] Stokes_interp_rot_fibonacci: 0.6993 sec
+* Compute Stokes_interp_rot_fibonacci
+* [Done] Stokes_interp_rot_fibonacci: 0.3493 sec
+* Compute Stokes_interp_rot_fibonacci
+* [Done] Stokes_interp_rot_fibonacci: 0.3297 sec
+* Compute Stokes_interp_rot_fibonacci
+* [Done] Stokes_interp_rot_fibonacci: 0.3350 sec
+* Compute Stokes_interp_rot_fibonacci
+* [Done] Stokes_interp_rot_fibonacci: 0.3389 sec
+* [Done] Save a figure reproduce_SIGA25\figure_simple\Figure 6.png
+
+* Compute None
+* [Done] None: 0.1041 sec
+* Compute None
+* [Done] None: 0.4309 sec
+* Compute None
+* [Done] None: 0.3872 sec
+* Compute None
+* [Done] None: 0.4014 sec
+* Compute None
+* [Done] None: 1.0830 sec
+* Compute None
+* [Done] None: 0.3867 sec
+* Compute None
+* [Done] None: 0.3863 sec
+* Compute None
+* [Done] None: 0.3858 sec
+* [Done] Save a figure reproduce_SIGA25\figure_simple\Figure 8
+
+* Compute None
+* [Done] None: 0.0752 sec
+* Compute None
+* [Done] None: 0.0978 sec
+* Compute None
+* [Done] None: 0.2764 sec
+* [Done] Save a figure reproduce_SIGA25\figure_simple\Figure 9.png
+
+* [Done] Save a figure reproduce_SIGA25\figure_simple\Figure 10.png
+
+* Compute StokesField Cube2Equirect2Cube
+* [Done] StokesField Cube2Equirect2Cube: 0.0186 sec
+* Compute StokesField Cube2Equirect2Cube
+* [Done] StokesField Cube2Equirect2Cube: 0.1177 sec
+* [Done] Save a figure reproduce_SIGA25\figure_simple\Figure 11.png
+
+* [Done] Save a figure reproduce_SIGA25\figure_simple\Figure 12.png
+
+* Compute Stokes_small_perturb_dist
+* [Done] Stokes_small_perturb_dist: 0.0601 sec
+* Compute Stokes_rot_inv_err
+* [Done] Stokes_rot_inv_err: 1.9105 sec
+* [Done] Save a figure reproduce_SIGA25\figure_simple\Figure S1.png
+
+* [Done] Save a figure reproduce_SIGA25\figure_simple\Figure S2.png
+
+* [Done] Save a figure reproduce_SIGA25\figure_simple\Figure S3.png
+
+* [Done] Save a figure reproduce_SIGA25\figure_simple\Figure S3 (alternative).png
+
+========== All session is done in 73.6444 sec. ==========
