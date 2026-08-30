@@ -201,6 +201,64 @@ def test_SHCoeff_tabulate():
                                     "\n".join(lines[1:])
                                 assert second_lines(res_str) == second_lines(res_none)
 
+def test_SHVec_float_file(level: int, tmp_path):
+    """
+    Round trip of the headerless `.float` format, i.e. a flat float32 array of shape
+    [N(level), cod_type, channel].
+
+    `SHType.REAL` and `SHType.MIX` share this layout since both have real-valued coefficients;
+    only the basis convention differs, and the file does not record which one it is.
+    `SHType.COMP` is complex and hence unsupported.
+    """
+    N = level2num(level, DomType.UNI)
+    itemsize = np.dtype(np.float32).itemsize
+
+    def make_coeff(cod_type: CodType) -> np.ndarray:
+        # [channel=3, N, p], distinct value per entry so that a transposed write would be caught
+        return 1e-3 * (np.arange(3*N*int(cod_type), dtype=np.float64) + 0.1).reshape(3, N, int(cod_type))
+
+    print("# ========== Round trip of `SHVec.save` and `SHVec.from_float_file` ==========")
+    for cod_type in [CodType.POLAR2, CodType.POLAR3, CodType.POLAR4]:
+        coeff = make_coeff(cod_type)
+        for sh_type in [SHType.REAL, SHType.MIX]:
+            file = tmp_path / f"shv_{cod_type}_{sh_type.str4}.float"
+            shv = SHVec(coeff, cod_type, sh_type)
+            shv.save(file)
+
+            assert file.stat().st_size == N * int(cod_type) * 3 * itemsize
+
+            shv_read = SHVec.from_float_file(file, cod_type, sh_type)
+            assert shv_read.cod_type == cod_type
+            assert shv_read.sh_type == sh_type
+            assert shv_read.coeff.shape == shv.coeff.shape
+            assert np.allclose(shv_read.coeff, shv.coeff, rtol=1e-6, atol=0)
+
+    print("# ========== `level_out` and `cod_type_out` of `SHVec.save` ==========")
+    coeff = make_coeff(CodType.POLAR4)
+    shv = SHVec(coeff, CodType.POLAR4, SHType.MIX)
+    for level_out in range(1, level+1):
+        N_out = level2num(level_out, DomType.UNI)
+        file = tmp_path / f"shv_cut_L{level_out}.float"
+        shv.save(file, level_out=level_out, cod_type_out=CodType.POLAR3)
+
+        assert file.stat().st_size == N_out * 3 * 3 * itemsize
+
+        shv_read = SHVec.from_float_file(file, CodType.POLAR3, SHType.MIX)
+        assert np.allclose(shv_read.coeff, shv.cut(level_out, CodType.POLAR3).coeff,
+                           rtol=1e-6, atol=0)
+
+    print("# ========== `SHType.COMP` is rejected ==========")
+    shv_comp = SHVec(make_coeff(CodType.POLAR3), CodType.POLAR3, SHType.COMP)
+    with pytest.raises(AssertionError):
+        shv_comp.save(tmp_path / "shv_COMP.float")
+
+def test_SHVec_from_float_file_suffix(tmp_path):
+    """ `from_float_file` has to reject a non-`.float` name rather than raising `AttributeError`. """
+    file = tmp_path / "shv.npy"
+    file.write_bytes(b"")
+    with pytest.raises(ValueError):
+        SHVec.from_float_file(file, CodType.POLAR3, SHType.MIX)
+
 if __name__ == "__main__" and False:
     level = level()
     pairs_shv_shm = pairs_shv_shm(level)

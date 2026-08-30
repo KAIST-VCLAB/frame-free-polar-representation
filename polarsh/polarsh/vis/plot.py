@@ -309,8 +309,9 @@ class CompImshower:
 
         # ---------- Main ----------
         vismode = ['pos'] + ['graycmap'] * (n_comp-1)
+        scales = [1.0, *(scale for _ in range(n_comp-1))]
         return cls(n_comp, vismode, gamma=gamma,
-                   scale=[1.0, scale, scale, scale],
+                   scale=scales,
                    fill_nan=fill_nan, row_major=row_major,
                    cmap=cmap, labels=labels, figsize=figsize, suptitle=suptitle, axes_off=axes_off)
     

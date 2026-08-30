@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name='polarsh',
-    version='0.2.0',
+    version='0.2.1',
     description='Polarized spherical harmonics',
     url="https://github.com/KAIST-VCLAB/polarized-spherical-harmonics",
     license="BSD",

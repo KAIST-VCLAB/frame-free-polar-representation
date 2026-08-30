@@ -1,13 +1,20 @@
 import sys
 import platform
+from importlib.metadata import version as _dist_version, PackageNotFoundError
 import numpy, scipy
 import numba, quaternionic, spherical
 import matplotlib, OpenGL, vispy, jupyter_rfb, ipykernel, ipywidgets
+
+try:
+    __version__ = _dist_version("polarsh")
+except PackageNotFoundError:
+    __version__ = "0.0.0+unknown"
 
 def sys_info():
     out = '\n'.join([
         'Platform:     %s' % platform.platform(),
         'Python:       %s' % str(sys.version).replace('\n', ' '),
+        'PolarSH:      %s' % __version__,
         '# [Numerical computation] ==============',
         'NumPy:        %s' % numpy.__version__,
         'SciPy:        %s' % scipy.__version__,

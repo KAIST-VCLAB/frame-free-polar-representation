@@ -188,7 +188,7 @@ class SHVec(SHCoeff):
         cod_type: CodType
         sh_type: SHType
         """
-        filename = str(filename)
+        filename = Path(filename)
         if filename.suffix != ".float":
             raise ValueError(f"The method only support `.float`. Given file name is: {filename}")
         
@@ -631,7 +631,9 @@ class SHVec(SHCoeff):
         ----------
         file: str | path
         Must have an extension `.npy` or `.float`.
-        Currently `.float` only supports single-axis channel, SHType.REAL
+        Currently `.float` only supports single-axis channel, and `SHType.REAL` or `SHType.MIX`,
+        whose coefficients are real-valued. The two share an identical layout in the file and
+        differ only in the basis convention, so the reader has to be told which one it is.
         """
         file = Path(file)
         ext = file.suffix
@@ -649,7 +651,8 @@ class SHVec(SHCoeff):
                                coeff    = self_cut.coeff)
             case ".float":
                 assert self_cut.coeff.ndim in [3, 4]
-                assert self_cut.sh_type == SHType.REAL
+                assert self_cut.sh_type in [SHType.REAL, SHType.MIX], \
+                       f"`.float` supports real-valued coefficients only, but {self_cut.sh_type = }."
                 assert self_cut.coeff.dtype in [np.float32, np.float64]
                 
                 mat = self_cut.coeff
