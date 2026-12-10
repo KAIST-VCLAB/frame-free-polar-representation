@@ -194,7 +194,7 @@ class StokesField:
         n_pass = math.ceil(full_memory / MEMORY_PER_PASS)
         itr = sphFF.iter_partition(n_pass)
         if not quiet and n_pass > 1:
-            itr = tqdm(itr, total=n_pass, desc="Seperate passes due to memory")
+            itr = tqdm(itr, total=n_pass, desc="Separate passes due to memory")
         
         coeff_lp_comp = vec2comp(shv.coeff[...,s_lp].real)
         for sphFF_slice in itr:
@@ -755,7 +755,7 @@ class StokesField:
         
         itr = self.SphFF.iter_partition(n_pass)
         if not quiet and n_pass > 1:
-            itr = tqdm(itr, total=n_pass, desc="Seperate passes due to memory")
+            itr = tqdm(itr, total=n_pass, desc="Separate passes due to memory")
         
         res[..., idx_lp] = 0
         for sphFF_slice in itr:
@@ -799,7 +799,7 @@ class StokesField:
         n_pass = math.ceil(full_memory / MEMORY_PER_PASS)
         iter = range(n_pass)
         if not quiet and n_pass > 1:
-            iter = tqdm(iter, desc="Seperate passes due to memory")
+            iter = tqdm(iter, desc="Separate passes due to memory")
         
         # ---------- Main ----------
         res = np.zeros(self.shape_chan + (N, int(self.cod_type)), dtype=res_dtype)
@@ -1186,7 +1186,7 @@ def StokesField_from_nvSHcoeff(SphFF:   SphereFrameField,
         n_pass = math.ceil(full_memory / MEMORY_PER_PASS)
         iter = range(n_pass)
         if not quiet and n_pass > 1:
-            iter = tqdm(iter, desc="Seperate passes due to memory")
+            iter = tqdm(iter, desc="Separate passes due to memory")
             
         # ---------- Main ----------
         for i_pass in iter:

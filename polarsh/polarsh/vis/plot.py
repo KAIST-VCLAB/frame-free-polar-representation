@@ -53,7 +53,7 @@ def imshow_stk(img_stk: ArrayLike,
     Parameters for Colorization
     ---------------------------
     vmax_s0: float
-        color map range for S0 compoenent. It will be ignored if the S0 image consists of RGB channels.
+        color map range for S0 component. It will be ignored if the S0 image consists of RGB channels.
     vmax: float
         color map range for S1, S2, S3 components
     cmap_pos: mpl.colors.Colormap
@@ -482,7 +482,7 @@ def matmatshow(data:     ArrayLike,
         raise ValueError(f"One of arguments `{figsize=}` and `{fig=}` must be `None`.")
     
     if colorbar:
-        # [NOTE] 7% may be too small for `SHVec.mathshow(long=True)`
+        # [NOTE] 7% may be too small for `SHVec.matshow(long=True)`
         cbar_size = "30%" if data.shape[-1] == 1 else "7%"
         cbar_cfgs = dict(cbar_location="right",
                         cbar_mode="single",

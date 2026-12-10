@@ -14,7 +14,7 @@ from polarsh.sphere import rotx, roty, rotz
 def flip_RGB(img: np.ndarray) -> np.ndarray:
     """
     Flip RGB(A) channels to BGR(A), vice versa.
-    If given image consists of a signel channel then return the image itself.
+    If given image consists of a single channel then return the image itself.
     """
     match img.ndim:
         case 2:

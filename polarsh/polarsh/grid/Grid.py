@@ -51,7 +51,7 @@ class SphereGrid:
     SphereGridOctahedron: A subclass for the octahedron mapping.
     SphereGridHemispheres: A subclass for a mapping that projects two hemispheres orthographically.
     SphereGridPersp: A subclass for a perspective image.
-    SphereGridCube: A subclass for the cube mapping, which consists of six perspecitve images.
+    SphereGridCube: A subclass for the cube mapping, which consists of six perspective images.
     SphereGridFibonacci: A subclass for the fibonacci sphere.
     
     Notes
@@ -106,7 +106,7 @@ class SphereGrid:
         self._TD17MF: Union[None, SphereFrameField] = None
 
         """
-        `self._unrotated is not None` only if `self` was constructed by `SphereGrid.apply_rotaion()`
+        `self._unrotated is not None` only if `self` was constructed by `SphereGrid.apply_rotation()`
         Conversely, the result of `self.apply_rotation()` will be stored in `self.__cached_rotated`
         """
         self._unrotated: Union[None, SphereGrid] = None
@@ -257,7 +257,7 @@ class SphereGrid:
 
         .. math:: \int_{\hat{\mathbb S}^2 \times\hat{\mathbb S}^2}{\mathtt{\text{sphG_delta}}(\hat\omega_i,\hat\omega_o)\mathrm d \hat\omega_i\mathrm d\hat\omega_o} = 2\pi f_0.
 
-        We still get ``sphG_delta.wegiht() == 1``.
+        We still get ``sphG_delta.weight() == 1``.
         """
         for i, param in enumerate(params):
             param = np.asarray(param)
@@ -376,7 +376,7 @@ class SphereGrid:
         >>> fval_dsamp = sphG.downsample_fval(fval)
         >>> print(fval_dsamp.shape)
         (16, 32, 3)
-        >>> assert np.allclose(fval_dsamp, fval.rehsape(16, 4, 32, 2, 3).mean((1, 2)))
+        >>> assert np.allclose(fval_dsamp, fval.reshape(16, 4, 32, 2, 3).mean((1, 2)))
         """
         if self._unrotated is None:
             raise NotImplementedError("Must be overrided.")
@@ -389,7 +389,7 @@ class SphereGrid:
 
     def pad_spherical(self, fval: npt.ArrayLike) -> np.ndarray:
         """
-        Apply spheriacal padding on given ``fval`` such that accessing ``fval`` with
+        Apply spherical padding on given ``fval`` such that accessing ``fval`` with
         indices within ``-1 <= idx < 0`` or ``img_size <= idx < img_size+1`` produces
         values at relavent positions on ``fval``.
         
@@ -567,7 +567,7 @@ class SphereGrid:
             raise NotImplementedError()
         up = np.asarray(up).squeeze()
         if up.shape != (3,):
-            raise ValueError(f"Invaild shape of `up` ({up.shape}). It must be (3,).")
+            raise ValueError(f"Invalid shape of `up` ({up.shape}). It must be (3,).")
         Fx = normalize(np.cross(up, self.vec))
         Fy = normalize(np.cross(self.vec, Fx))
         
@@ -1583,7 +1583,7 @@ class SphereGridCube(SphereGrid):
         fval_res[edge, 3*edge+1:-1]     = fval_res[1, edge+1:2*edge+1][::-1]
         fval_res[2*edge+1, 3*edge+1:-1] = fval_res[-2, edge+1:2*edge+1][::-1]
 
-        # Cornels
+        # Corners
         I_cornel = np.array([0, edge, 2*edge+1, -1])
 
         cornel_inner = np.array([False, True, True, False])
@@ -1646,7 +1646,7 @@ class SphereGridCube(SphereGrid):
     
     def vec2idx(self, vec: npt.ArrayLike) -> np.ndarray:
         """
-        Paramaeters
+        Parameters
         -----------
         vec: array_like[*, 3]
             assumed to be normalized
@@ -2168,7 +2168,7 @@ def SphereFrameField_args_from_persp(h: int,
                                      pixel_center: Optional[bool] = True
                                     ): # s2m SphFF
     '''
-    Mitsuba 3's perspecctive frame field.
+    Mitsuba 3's perspective frame field.
     source: https://github.com/mitsuba-renderer/mitsuba3/blob/master/src/integrators/stokes.cpp#L104
 
     Parameters

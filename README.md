@@ -33,7 +33,7 @@ pip install .
 
 ## Reproduce figures in the paper
 
-We provide single python script which reproduce Figures in our paper.
+We provide a single Python script which reproduces the figures in our paper.
 
 ```shell
 cd tutorial
@@ -46,11 +46,11 @@ python reproduce_SIGA25.py [--mode={full,simple}] [--remove_cache]
 | ------------------------------------------------------------ | ------------------------------ | --------------------------- | ------------------------------------------------------------ |
 | [[Yi et al. 2025]](#2.-[yi-et-al.-2025]-"frame-free-representation-of-polarized-light-for-resolving-stokes-vector-singularities") | `tutorial/reproduce_SIGA25.py` | `tutorial/reprdocue_SIGA25` | Figures 5, 6, 8, 9, 10, 11, 12 in the [main paper](https://vclab.kaist.ac.kr/siggraphasia2025p2/polar-representation-main.pdf), Figures 1, 2, and 3 in the [supplemental document](https://vclab.kaist.ac.kr/siggraphasia2025p2/polar-representation-supp.pdf) |
 
-If the `mode` argument was set to `full` (default), the script exactly reproduce the figures. If the argument was set to `simple`, then the script generates a simplified version of the figures based on low image resolutions and low frequency bands. If you are simply aimed to check whether the reproduction process properly works on your environment, then the `simple` mode will be better.
+If the `mode` argument was set to `full` (default), the script exactly reproduces the figures. If the argument was set to `simple`, then the script generates a simplified version of the figures based on low image resolutions and low frequency bands. If you are simply aimed to check whether the reproduction process properly works on your environment, then the `simple` mode will be better.
 
 In this repository, the generated figure images have been already stored in `tutorial/reproduce_SIGA25/figure` (`full` mode) and `tutorial/reproduce_SIGA25/figure_simple` (`simple` mode). Data used in the figures have been also stored in `tutorial/reproduce_SIGA25/output` (`full` mode) and `tutorial/reproduce_SIGA25/output_simple` (`simple` mode), without loss of information.
 
-When you run this reproduction script then it will first try to load cached data from `tutorial/reproduce_SIGA25/output[_simple]`. If you want to try the all process of the reproduction then you can add an argument `--remove_cache` which remove all the cached data.
+When you run this reproduction script then it will first try to load cached data from `tutorial/reproduce_SIGA25/output[_simple]`. If you want to try the all process of the reproduction then you can add an argument `--remove_cache` which removes all the cached data.
 
 With each combination of arguments, the estimated running time would be:
 

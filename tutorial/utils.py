@@ -15,7 +15,7 @@ def plot_text_only(fig_ax: Union[mpl.figure.Figure, mpl.axes.Axes],
     elif isinstance(fig_ax, mpl.axes.Axes):
         ax = fig_ax
     else:
-        raise TypeError(f"Invalid type of the argumnet: {type(ax) = }")
+        raise TypeError(f"Invalid type of the argument: {type(ax) = }")
     ax.text(0.0, 0.5, text, size=40)
     ax.set_axis_off()
     return ax
@@ -215,7 +215,7 @@ def StokesField_grad(stkF:     psh.StokesField,
     ----------
     stkF: psh.StokesField
         Input Stokes vector field with shape `[*g, *c, p]`, where gradients will be computed.
-        The magnitude of `/du` and `/dv` will be handled in the image cooridnates (units in number of pixels).
+        The magnitude of `/du` and `/dv` will be handled in the image coordinates (units in number of pixels).
     repr_stk: literal string 'FF' or 's2l2'
         Type of representation of Stokes vectors where gradients will be computed.
     
