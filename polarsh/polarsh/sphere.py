@@ -485,7 +485,7 @@ def vec2sph(vec:      ArrayLike, # *x3 (default), not assumed normalized
            )       -> Tuple[np.ndarray, np.ndarray]: # (theta[*], phi[*])
     vec = np.asarray(vec)
     if vec.shape[axis] != 3:
-        raise ValueError(f"The size along given axis({axis}) should be equal to 3, but curretly shape:{vec.shape}.")
+        raise ValueError(f"The size along given axis({axis}) should be equal to 3, but currently shape:{vec.shape}.")
     vec = normalize(vec, axis)
     vec = np.moveaxis(vec, axis, -1)
     X = vec[...,0]
@@ -640,7 +640,7 @@ def vec2rus(vec_i: ArrayLike,
     Returns
     -------
     phi_d, theta_d, theta_h, phi_h: np.ndarray
-        A tuple of four Rusinciewicz coordinates.
+        A tuple of four Rusinkiewicz coordinates.
     """
     vec_h = halfvec(vec_i, vec_o, axis=axis)
     theta_h, phi_h = vec2sph(vec_h, axis=axis, ang_type=ang_type)

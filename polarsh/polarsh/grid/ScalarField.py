@@ -136,7 +136,7 @@ class ScalarField:
         n_pass = math.ceil(full_memory / MEMORY_PER_PASS)
         itr = sphG.iter_partition(n_pass)
         if not quiet and n_pass > 1:
-            itr = tqdm(itr, total=n_pass, desc="Seperate passes due to memory")
+            itr = tqdm(itr, total=n_pass, desc="Separate passes due to memory")
         
         for sphG_slice in itr:
             ## SHgrid[Ng', N(L)]
@@ -381,7 +381,7 @@ class ScalarField:
         elif color.shape[-1] == 4:
             color_texture = color[idx_exp].reshape(-1, 4)
         else:
-            raise ValueError(f"Unvalid shape: {color.shape = }. The last axis must be 3 or 4.")
+            raise ValueError(f"Invalid shape: {color.shape = }. The last axis must be 3 or 4.")
         np.clip(color_texture, 0, 1, out=color_texture)
         
         grid.set_data(self.SphGrid.vec[idx_exp].reshape(-1, 3),
@@ -534,7 +534,7 @@ class ScalarField:
         
         itr = self.SphGrid.iter_partition(n_pass)
         if not quiet and n_pass > 1:
-            itr = tqdm(itr, total=n_pass, desc="Seperate passes due to memory")
+            itr = tqdm(itr, total=n_pass, desc="Separate passes due to memory")
             
         for sphG in itr:
             fval_slice = fval_self[sphG.slice, ...] # [Ng', *c]

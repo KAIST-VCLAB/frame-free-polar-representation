@@ -1933,7 +1933,7 @@ def ISOBI_doubling(coeff:   ArrayLike | Tuple[ArrayLike,ArrayLike], # [*c, N1(L)
     Convert input N1(L) := level2numcoeff(L, DomType.ISOBI) SH coefficient to
     N2(L) := level2numcoeff(L, DomType.ISOBI2) of them.
     
-    Paramaeters
+    Parameters
     -----------
     coeff:    ArrayLike[*c, N1(L)],         if spin2 != (T,T)
               (ArrayLike["], ArrayLike["]), if spin2 == (T,T)
@@ -2021,7 +2021,7 @@ def ISOBI_doubling(coeff:   ArrayLike | Tuple[ArrayLike,ArrayLike], # [*c, N1(L)
         return comp2mat(coeff1_res) + comp2mat(coeff2_res) @ J_conj
     
     else:
-        raise ValueError(f"The argument 'spin2' shoulda 2-tuple of booleans, but {spin2} is given.")
+        raise ValueError(f"The argument 'spin2' should be a 2-tuple of booleans, but {spin2} is given.")
 
 
 def _toDBI(coeff:    ArrayLike, # [*c, N] | [*c, N, po, pi]
@@ -2249,7 +2249,7 @@ def _SHVec_to_TPmat(shv: SHVec, level_to: int, spin: Optional[int] = 0) -> np.nd
 
 class SHTransform:
     """
-    Spatical transforms including rotation and reflection on SH coefficient vectors and matrices
+    Spatial transforms including rotation and reflection on SH coefficient vectors and matrices
     """
     pass
 

@@ -130,13 +130,13 @@ class MuellerField:
         count_th_zero = np.sum(mask_th_zero)
         if np.sum(mask_th_zero) > 0:
             if not quiet:
-                print(f"\n# Adding epslion to {count_th_zero} zero-valued theta_h.")
+                print(f"\n# Adding epsilon to {count_th_zero} zero-valued theta_h.")
             theta_h = np.where(mask_th_zero, 3.6e-8, theta_h)
         mask_td_same = np.any(colvec(theta_d)==rowvec(theta_h), axis=1).reshape((-1,))
         count_td_same = np.sum(mask_td_same)
         if np.sum(mask_td_same) > 0:
             if not quiet:
-                print(f"\n# Subtracting epslion to {count_td_same} theta_d, which is equal to theta_h.")
+                print(f"\n# Subtracting epsilon from {count_td_same} theta_d, which is equal to theta_h.")
             theta_d = np.where(mask_td_same, theta_d - 1.8e-8, theta_d)
 
         SphGrid = SphereGrid.from_meshgrid(DomType.ISOBI, AngType.RAD, phi_d, theta_d, theta_h)
@@ -454,7 +454,7 @@ class MuellerField:
         n_pass = math.ceil(full_memory / MEMORY_PER_PASS)
         iter = self.SphGrid.iter_partition(n_pass)
         if not quiet and n_pass > 1:
-            iter = tqdm(iter, desc="Seperate passes due to memory", total=n_pass)
+            iter = tqdm(iter, desc="Separate passes due to memory", total=n_pass)
             
             
         for sphG_slice in iter:

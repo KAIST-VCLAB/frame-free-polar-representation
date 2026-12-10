@@ -162,7 +162,7 @@ def cidx_scalar(cod_type: CodType,
 
     Return
     ------
-    A slice or tuple of intergers according to the `out_type` parameter.
+    A slice or tuple of integers according to the `out_type` parameter.
     """
     if not out_type in [slice, tuple]:
         raise ValueError(f"{out_type = } should be `slice` or `tuple`.")

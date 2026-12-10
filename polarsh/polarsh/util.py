@@ -51,7 +51,7 @@ def type2str(typ) -> str:
     Extract the type name. If given type belongs to a non-builtin module,
     the output contains the module name.
 
-    Paramaters
+    Parameters
     ----------
     typ: type
 
@@ -81,12 +81,12 @@ def arg2str(arg,
     Parameters
     ----------
     arg: Any
-        A value to be converted into a string within a lenth limit.
+        A value to be converted into a string within a length limit.
     len_max1: int (default 50)
         Maximum length for types except sequence-like and `np.ndarray`.
         `str` is also affected by this parameter.
     len_max2: int(default 100)
-        Maximul length for sequency-like types: `set`, `list`, `tuple`, `dict`,
+        Maximum length for sequence-like types: `set`, `list`, `tuple`, `dict`,
         and `np.ndarray`
     """
     typ = type(arg)
@@ -310,7 +310,7 @@ def deco_log_at(logdir: Union[str, Path]) -> Callable:
 
     Examples
     --------
-    Assume that we run the folloiwng simple function.
+    Assume that we run the following simple function.
 
     >>> @psh.util.deco_log_at(outdir)
     ... def foo(a, b):
@@ -343,7 +343,7 @@ def deco_log_at(logdir: Union[str, Path]) -> Callable:
                 res = func(*args, **kargs)
             except Exception as e:
                 with open(logger.log_file, 'a') as f:
-                    f.write("ERROR occured!\n")
+                    f.write("ERROR occurred!\n")
                     msg = indent(f"{type2str(type(e))}: {str(e)}", '\t')
                     f.write(msg + "\n\n")
                 raise e
@@ -368,7 +368,7 @@ def deco_log(outdir_position: int,
         Maximum length for types except sequence-like and `np.ndarray`.
         `str` is also affected by this parameter. See `arg2str()`
     str_max2: int (default 100)
-        Maximul length for sequency-like types: `set`, `list`, `tuple`, `dict`,
+        Maximum length for sequence-like types: `set`, `list`, `tuple`, `dict`,
         and `np.ndarray`. See `arg2str()`
 
     See Also
@@ -377,7 +377,7 @@ def deco_log(outdir_position: int,
 
     Examples
     --------
-    Assume that we run the folloiwng simple function.
+    Assume that we run the following simple function.
 
     >>> @psh.util.deco_log(2) # 
     ... def foo(a, b, outdir):
@@ -438,7 +438,7 @@ def deco_log(outdir_position: int,
                 res = func(*args, **kargs)
             except Exception as e:
                 with open(log_file, 'a') as f:
-                    f.write("ERROR occured!\n")
+                    f.write("ERROR occurred!\n")
                     msg = indent(f"{type2str(type(e))}: {str(e)}", '\t')
                     f.write(msg + "\n\n")
                 raise e
@@ -533,7 +533,7 @@ class cached:
             if tictoc == True:
                 tictoc = Tictoc()
         elif not isinstance(tictoc, Tictoc):
-            raise TypeError(f"Invalid type of the argumnet: {type(tictoc) = }")
+            raise TypeError(f"Invalid type of the argument: {type(tictoc) = }")
         self.filename_format = str(filename_format)
         self.tictoc = tictoc
         self.quiet = bool(quiet)
@@ -616,7 +616,7 @@ class cached_stk_image(cached):
         base_idx: int (default 0)
             The file name of the S0 Stokes component will be assumed as `filename_format.format(**args) % base_idx`,
             where `args` indicates arguments passed into the decorated function by this instance.
-        gm_png: bool (defaul True)
+        gm_png: bool (default True)
 
         quiet: bool (default True)
             If `False`, calling the decorated function will print messages using `cached.msg_*`.

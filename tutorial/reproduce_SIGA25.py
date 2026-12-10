@@ -322,7 +322,7 @@ class ReproduceSY25(ReproduceBase):
             Parameter
             ---------
             N: int
-                Size parameter. The total number of rotataion matrices is `2*N**2`, not exactly `N`
+                Size parameter. The total number of rotation matrices is `2*N**2`, not exactly `N`
             
             Return
             ------
